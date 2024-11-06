@@ -48,6 +48,9 @@ public class BinarySearchLibrary {
 			T target, Comparator<T> comp) {
 				int low = -1;
 				int high = list.size()-1;
+				if(list.size()<= 0){
+					return -1;
+				}
 				while (low+1 != high) {
 					int mid = (high-low)/2 + low;
 					int value = comp.compare(target,list.get(mid));
