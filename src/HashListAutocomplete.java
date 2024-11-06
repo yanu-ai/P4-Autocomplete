@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.*;
 
 public class HashListAutocomplete implements Autocompletor {
-    private static final int MAX_PREFIX = 10;
+    private static final int MAX_PREFIX = 9;
     private Map<String, List<Term>> myMap;
     private int mySize;
 
