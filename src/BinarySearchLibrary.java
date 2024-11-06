@@ -58,14 +58,14 @@ public class BinarySearchLibrary {
 						low = mid;
 					}
 				}
-				int value2 = comp.compare(list.get(high), target);
+				
 
 
 
 				if (high < 0 || high >= list.size()){
 					return -1;
 				}
-				if (value2 == 0){
+				if (comp.compare(target, list.get(high)) == 0){
 					return high;
 				}
 				return -1;

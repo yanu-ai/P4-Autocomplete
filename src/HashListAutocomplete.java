@@ -27,7 +27,7 @@ public class HashListAutocomplete implements Autocompletor {
         }
         List<Term> all = myMap.get(temp);
         List<Term> list = all.subList(0, Math.min(k, all.size()));
-        // TODO Auto-generated method stub
+        
         return list;
     }
 
