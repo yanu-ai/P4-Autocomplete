@@ -108,13 +108,31 @@ public class BinarySearchAutocomplete implements Autocompletor {
 		int first = firstIndexOf(myTerms, dummy, comp);
 		int last = lastIndexOf(myTerms, dummy, comp);
 
-		if (first == -1) {               // prefix not found
+		if (first == -1 || k == 0) {               // prefix not found
 			return new ArrayList<>();
 		}
 
-		// write code here for assignment
+		PriorityQueue<Term> pq = new PriorityQueue<>(Comparator.comparing(Term:: getWeight));
+		for(int i = first; i<= last; i++){
+			if(!myTerms[i].getWord().startsWith(prefix)){
+				continue;
+			}
+			if(pq.size() < k){
+				pq.add(myTerms[i]);
+			} 
+			else if(pq.peek().getWeight() < myTerms[i].getWeight() ){
+				pq.remove();
+				pq.add(myTerms[i]);
+			}
+		}
+		int numResults = Math.min(k,pq.size());
+		LinkedList<Term> ret = new LinkedList<>();
+		for(int i = 0; i < numResults; i++){
+			ret.addFirst(pq.remove());
+		}
+		
 
-		return null;
+		return ret;
 	
 	}
 

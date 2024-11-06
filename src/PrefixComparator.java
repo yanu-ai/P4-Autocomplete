@@ -1,4 +1,5 @@
 import java.util.Comparator;
+import java.util.*;
 
 /**
  * Factor pattern for obtaining PrefixComparator objects
@@ -42,6 +43,16 @@ public class    PrefixComparator implements Comparator<Term> {
     public int compare(Term v, Term w) {
         // change this to use myPrefixSize as specified,
         // replacing line below with code
-        return v.getWord().compareTo(w.getWord());
+        
+        String vstring = v.getWord();
+        String wstring = w.getWord();
+        if (vstring.length()>myPrefixSize){
+            vstring=vstring.substring(0,myPrefixSize);
+        }
+        if (wstring.length()>myPrefixSize){
+            wstring=wstring.substring(0,myPrefixSize);
+        }
+        return vstring.compareTo(wstring);
     }
+        
 }
